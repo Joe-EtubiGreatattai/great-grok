@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tunnelite · Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%87%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login gate -->
+  <div id="gate" class="gate hidden">
+    <form id="gate-form" class="gate-card">
+      <div class="logo"><span class="logo-mark">⇄</span> Tunnelite</div>
+      <p class="muted">Enter the dashboard token to continue.</p>
+      <input id="gate-token" type="password" placeholder="Dashboard token" autocomplete="current-password" />
+      <button type="submit">Unlock</button>
+      <p id="gate-error" class="error hidden">Incorrect token.</p>
+    </form>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo-mark">⇄</span> Tunnelite</div>
+      <div class="topbar-meta">
+        <span id="conn-dot" class="dot dot-off"></span>
+        <span id="conn-text" class="muted">connecting…</span>
+        <span class="sep">·</span>
+        <span id="base-domain" class="mono muted"></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Left: tunnels -->
+      <aside class="panel tunnels">
+        <div class="panel-head">
+          <h2>Tunnels</h2>
+          <span id="tunnel-count" class="badge">0</span>
+        </div>
+        <div id="tunnel-list" class="tunnel-list">
+          <p class="empty">No active tunnels.<br /><span class="muted small">Run the agent to create one.</span></p>
+        </div>
+        <div class="start-hint">
+          <div class="hint-title">Start a tunnel</div>
+          <code id="start-cmd" class="codeblock">node client.js --port 3000</code>
+        </div>
+      </aside>
+
+      <!-- Right: request inspector -->
+      <section class="panel inspector">
+        <div class="panel-head">
+          <h2>Request inspector</h2>
+          <div class="head-actions">
+            <input id="filter" class="filter" type="text" placeholder="Filter by path, method, status…" />
+            <button id="clear-log" class="ghost">Clear</button>
+          </div>
+        </div>
+
+        <div class="inspector-body">
+          <div class="req-table-wrap">
+            <table class="req-table">
+              <thead>
+                <tr><th>Status</th><th>Method</th><th>Path</th><th>Tunnel</th><th>Size</th><th>Time</th><th>When</th></tr>
+              </thead>
+              <tbody id="req-rows"></tbody>
+            </table>
+            <p id="req-empty" class="empty">Waiting for requests…</p>
+          </div>
+
+          <aside id="detail" class="detail hidden">
+            <div class="detail-head">
+              <span id="detail-title" class="mono"></span>
+              <button id="detail-close" class="ghost">✕</button>
+            </div>
+            <div id="detail-body" class="detail-body"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
