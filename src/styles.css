@@ -2,22 +2,22 @@
    A quiet routing console: slate surfaces, clear labels, mono for live data. */
 
 :root {
-  --bg:          #111a1d;
-  --surface:     #182327;
-  --surface-2:   #202e32;
-  --surface-3:   #2a3a3e;
-  --border:      #3a4b4f;
-  --border-soft: #2b3b3f;
+  --bg:          #000000;
+  --surface:     #0b0b0b;
+  --surface-2:   #161616;
+  --surface-3:   #232323;
+  --border:      #333333;
+  --border-soft: #1e1e1e;
 
-  --text:        #e4ece8;
-  --text-dim:    #b6c3bf;
-  --text-faint:  #899995;
+  --text:        #ffffff;
+  --text-dim:    #b4b4b4;
+  --text-faint:  #7e7e7e;
 
-  --accent: #83d8c3;
-  --green:  #83d8c3;
-  --blue:   #a6c2d8;
-  --amber:  #e8bf78;
-  --red:    #ed897f;
+  --accent: #ffffff;
+  --green:  #ffffff;
+  --blue:   #cfcfcf;
+  --amber:  #ffffff;
+  --red:    #ffffff;
 
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
@@ -59,7 +59,7 @@ body {
 .scroll::-webkit-scrollbar { width: 10px; height: 10px; }
 .scroll::-webkit-scrollbar-track { background: transparent; }
 .scroll::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 8px; border: 3px solid var(--bg); }
-.scroll::-webkit-scrollbar-thumb:hover { background: #415356; }
+.scroll::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
 
 /* ───────────────────────────── brand ───────────────────────────── */
 
@@ -67,7 +67,7 @@ body {
   display: inline-grid; place-items: center;
   width: 28px; height: 28px; flex: none;
   border-radius: 6px;
-  background: var(--accent); color: #14221f;
+  background: var(--accent); color: #000;
   font-size: 16px; font-weight: 700;
 }
 
@@ -88,8 +88,8 @@ body {
 .btn-sm { padding: 6px 10px; font-size: 12px; }
 .btn.icon { padding: 6px 9px; }
 
-.btn-primary { background: var(--accent); color: #14221f; font-weight: 600; }
-.btn-primary:hover:not(:disabled) { background: #a0e6d4; }
+.btn-primary { background: var(--accent); color: #000; font-weight: 600; }
+.btn-primary:hover:not(:disabled) { background: #d6d6d6; }
 .btn-primary:disabled { opacity: .45; cursor: default; }
 
 .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-dim); }
@@ -179,8 +179,8 @@ input:autofill { -webkit-text-fill-color: var(--text); }
 .conn { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-dim); }
 .conn-text { font-variant-numeric: tabular-nums; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); flex: none; }
-.dot.on { background: var(--accent); box-shadow: 0 0 0 3px rgba(131, 216, 195, .15); }
-.dot.off { background: var(--red); }
+.dot.on { background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 255, 255, .15); }
+.dot.off { background: var(--text-faint); }
 
 /* ───────────────────────────── stats ───────────────────────────── */
 
@@ -246,7 +246,7 @@ input:autofill { -webkit-text-fill-color: var(--text); }
 /* ───────────────────────── new-tunnel modal ───────────────────────── */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 50;
-  background: rgba(6, 14, 16, 0.72);
+  background: rgba(0, 0, 0, 0.72);
   display: grid; place-items: center; padding: 20px;
 }
 .modal-card {
@@ -301,7 +301,7 @@ input:autofill { -webkit-text-fill-color: var(--text); }
   flex: none; font-size: 11.5px; color: var(--accent);
 }
 .tunnel-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.tunnel-state.off { color: var(--red); }
+.tunnel-state.off { color: var(--text-faint); }
 
 .tunnel-stats {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
@@ -351,10 +351,10 @@ input:autofill { -webkit-text-fill-color: var(--text); }
   font-family: var(--mono); font-size: 11.5px; font-weight: 600;
   padding: 2px 7px; border-radius: 5px;
 }
-.s-2 { background: rgba(131, 216, 195, .13); color: var(--green); }
-.s-3 { background: rgba(166, 194, 216, .14); color: var(--blue); }
-.s-4 { background: rgba(232, 191, 120, .14); color: var(--amber); }
-.s-5 { background: rgba(237, 137, 127, .14); color: var(--red); }
+.s-2 { background: rgba(255, 255, 255, .12); color: #ffffff; }
+.s-3 { background: rgba(255, 255, 255, .08); color: #cfcfcf; }
+.s-4 { background: rgba(255, 255, 255, .16); color: #ffffff; }
+.s-5 { background: #ffffff; color: #000000; }
 .s-pending { background: var(--surface-3); color: var(--text-faint); }
 
 /* ───────────────────────────── detail ───────────────────────────── */
